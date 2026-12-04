@@ -1,0 +1,29 @@
+.dropDownButton {
+    width: 100%;
+    border-radius: 0;
+    margin: 0;
+    border: none;
+}
+
+.dropDownButton:hover {
+    background-color: var(--lighter-dusty-purple);
+    transform: none;
+    color: white;
+}
+
+.dropDownMenu {
+    width: 100%;
+    margin: 20px;
+    margin-left: 0;
+    margin-right: 0;
+    border-radius: 0;
+    transition-duration: 0.2s;
+}
+
+.dropDownMenu:hover {
+    transform: none;
+}
+
+.dropDownMenu span {
+    transition-duration: 0.2s;
+}
