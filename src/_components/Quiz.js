@@ -75,13 +75,12 @@ function Question({ quizInfo, updateQuizInfo, qID, edit, takingState, updateTaki
                                                 tempQuizInfo[qID].answers.push(n);
                                             }
                                         }
-                                        updateQuizInfo(tempFormState);
+                                        updateQuizInfo(tempQuizInfo);
                                     } else {
                                         let tempTakingState = takingState.slice();
                                         tempTakingState[qID] = n;
                                         updateTakingState(tempTakingState);
                                     }
-                                    
                                 }} />
                                 {quizInfo[qID].type == "true/false" || edit == false ?
                                     <label htmlFor={qID.toString().concat(n.toString().concat("checkbox"))}>{i}</label>
