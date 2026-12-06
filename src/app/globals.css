@@ -47,8 +47,8 @@ button:hover {
 
 input[type="checkbox"] {
   appearance: none;
-  width: 15px;
-  height: 15px;
+  width: 18px;
+  height: 18px;
   border: 1px solid var(--dusty-purple);
   border-radius: 3px;
   transition-duration: 0.2s;
@@ -62,7 +62,14 @@ input[type="checkbox"]:checked {
 input[type="checkbox"]::after {
   content: "✓";
   display: block;
-  margin-top: -2px;
-  margin-left: 1.5px;
+  margin-left: 2px;
+  margin-top: -1.5px;
   color: white;
+  font-size: 1.2em
+}
+
+input:disabled {
+  background: none;
+  color: var(--dusty-purple);
+  border: none;
 }

@@ -1,10 +1,10 @@
-import New from "../../_components/New.js";
+import Edit from "../../_components/Edit.js";
 
 export default function Page() {
     return (
         <>
-            <h2>New Quiz</h2>
-            <New />
+            <h2>Edit Quiz</h2>
+            <Edit />
         </>
     );
 }
