@@ -43,14 +43,23 @@ export default function New() {
                     fontSize: "1.25em",
                     padding: "15px"
                 }} onClick={() => {
-                    const quizData = {};
-                    quizData[quizName] = quizInfo;
+                    let fine = true;
+                    for (let question of quizInfo) {
+                        question.answers.length > 0 ? null : fine = false;
+                    }
 
-                    const tempQuizzes = JSON.parse(localStorage.getItem("quizzes")).slice();
-                    tempQuizzes[quizID] = quizData;
+                    if (fine == true) {
+                        const quizData = {};
+                        quizData[quizName] = quizInfo;
 
-                    localStorage.setItem("quizzes", JSON.stringify(tempQuizzes));
-                    router.push("/");
+                        const tempQuizzes = JSON.parse(localStorage.getItem("quizzes")).slice();
+                        tempQuizzes[quizID] = quizData;
+
+                        localStorage.setItem("quizzes", JSON.stringify(tempQuizzes));
+                        router.push("/");
+                    } else {
+                        alert("Please select one correct answer for each question.")
+                    }
                 }}>Save Quiz</button>
             </>
         : null)

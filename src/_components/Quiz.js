@@ -1,7 +1,7 @@
 "use client"
 import { useState } from "react";
 import { Montserrat } from "next/font/google";
-import styles from "./Edit.module.css";
+import styles from "./styles.module.css";
 
 const montserrat = Montserrat({
     weight: ["400", "500", "600", "700", "800"]

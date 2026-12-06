@@ -73,3 +73,16 @@ input:disabled {
   color: var(--dusty-purple);
   border: none;
 }
+
+input[type="radio"] {
+  appearance: none;
+  border: 1px solid var(--dusty-purple);
+  width: 15px;
+  height: 15px;
+  border-radius: 7.5px;
+  transition-duration: 0.2s;
+}
+
+input[type="radio"]:checked {
+  border-width: 4px;
+}

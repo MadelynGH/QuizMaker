@@ -15,19 +15,21 @@ export default function Take() {
     const [quizInfo, updateQuizInfo] = useState(null);
     const [takingState, updateTakingState] = useState(null);
     const [stage, updateStage] = useState(0);
-    const [grade, updateGrade] = useState(0);
+    const [grades, updateGrades] = useState(null);
     const router = useRouter();
 
     useEffect(() => {
         let tempQuizInfo = Object.values(JSON.parse(localStorage.getItem("quizzes"))[quizID])[0];
         updateQuizName(Object.keys(JSON.parse(localStorage.getItem("quizzes"))[quizID])[0]);
         updateQuizInfo(tempQuizInfo);
+        updateGrades(JSON.parse(localStorage.getItem("quizScores"))[quizID]);
+        console.log(JSON.parse(localStorage.getItem("quizScores"))[quizID]);
         
         updateTakingState(new Array(tempQuizInfo.length));
     }, []);
 
     return (
-        quizName != null && quizInfo != null && takingState != null ?
+        quizName != null && quizInfo != null && takingState != null && grades != null ?
             <>
                 <h2>{quizName}</h2>
                 <div style={{
@@ -63,7 +65,13 @@ export default function Take() {
                                 }
                             }
 
-                            updateGrade((score/maxScore)*100);
+                            let tempGrades = grades.slice();
+                            tempGrades.push((score/maxScore)*100);
+                            updateGrades(tempGrades);
+                            
+                            let tempQuizScores = JSON.parse(localStorage.getItem("quizScores"));
+                            tempQuizScores[quizID] = tempGrades;
+                            localStorage.setItem("quizScores", JSON.stringify(tempQuizScores));
 
                             updateStage(1);
                         } else {
@@ -75,7 +83,7 @@ export default function Take() {
                 <div style={{
                     display: stage == 1 ? "block" : "none"
                 }}>
-                    <h3><span style={{fontWeight: 600}}>Your Score: </span>{grade}%</h3>
+                    <h3><span style={{fontWeight: 600}}>Your Score: </span>{grades.length > 0 ? grades[grades.length-1].toFixed(1) : null}%</h3>
                     <button style={{
                         backgroundColor: "var(--dusty-purple)",
                         color: "white"
@@ -84,6 +92,16 @@ export default function Take() {
                         updateTakingState(new Array(Object.values(JSON.parse(localStorage.getItem("quizzes"))[quizID])[0].length));
                         updateStage(0);
                     }}>Retake Quiz</button>
+                    <h4>Past Scores:</h4>
+                    <ul style={{
+                        width: "fit-content",
+                        marginLeft: "auto",
+                        marginRight: "auto",
+                        padding: 0,
+                        textAlign: "left"
+                    }}>
+                        {grades.map((i, n) => ((grades.length-1-n) != (grades.length - 1)) ? <li key={n}>{grades[grades.length-1-n].toFixed(1)}%</li> : null)}
+                    </ul>
                 </div>
                 </>
         : null
