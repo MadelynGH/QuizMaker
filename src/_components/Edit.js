@@ -21,27 +21,38 @@ export default function New() {
     }, []);
 
     return (
-        <>
-            {quizName != null && quizInfo != null ?
-                <>
-                    <Quiz edit={true} quizName={quizName} updateQuizName={updateQuizName} quizInfo={quizInfo} updateQuizInfo={updateQuizInfo} />
-                    <button className={montserrat.className} style={{
-                        backgroundColor: "var(--dusty-purple)",
-                        color: "white",
-                        fontSize: "1.25em",
-                        padding: "15px"
-                    }} onClick={() => {
-                        const quizData = {};
-                        quizData[quizName] = quizInfo;
+        (quizName != null && quizInfo != null ?
+            <>
+                <button onClick={() => {
+                    let confirmation = confirm("Are you sure you want to return to the home screen? You will lose all unsaved edits.");
+                    confirmation ? router.push("/") : null;
+                }} style={{
+                    padding: 0,
+                    border: "none",
+                    margin: 0,
+                    position: "absolute",
+                    top: "25px",
+                    left: "25px",
+                    fontSize: "1.5em"
+                }}>←</button>
 
-                        const tempQuizzes = JSON.parse(localStorage.getItem("quizzes")).slice();
-                        tempQuizzes[quizID] = quizData;
+                <Quiz edit={true} quizName={quizName} updateQuizName={updateQuizName} quizInfo={quizInfo} updateQuizInfo={updateQuizInfo} />
+                <button className={montserrat.className} style={{
+                    backgroundColor: "var(--dusty-purple)",
+                    color: "white",
+                    fontSize: "1.25em",
+                    padding: "15px"
+                }} onClick={() => {
+                    const quizData = {};
+                    quizData[quizName] = quizInfo;
 
-                        localStorage.setItem("quizzes", JSON.stringify(tempQuizzes));
-                        router.push("/");
-                    }}>Save Quiz</button>
-                </>
-            : null}
-        </>
+                    const tempQuizzes = JSON.parse(localStorage.getItem("quizzes")).slice();
+                    tempQuizzes[quizID] = quizData;
+
+                    localStorage.setItem("quizzes", JSON.stringify(tempQuizzes));
+                    router.push("/");
+                }}>Save Quiz</button>
+            </>
+        : null)
     );
 }

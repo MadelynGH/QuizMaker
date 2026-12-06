@@ -21,10 +21,10 @@ function QuizCard({ quiz, quizID }) {
             <h3>{Object.keys(quiz)[0]}</h3>
             <button className={montserrat.className} onClick={() => {
                 router.push(`/edit/${quizID}`)
-            }}>Edit Quiz</button>
+            }}>✎ Edit Quiz</button>
             <button className={montserrat.className} onClick={() => {
                 router.push(`/take/${quizID}`)
-            }}>Take Quiz</button>
+            }}>☑ Take Quiz</button>
         </div>
     );
 }
@@ -54,6 +54,8 @@ export default function Home() {
             }}>+ New Quiz</button>
 
             <hr />
+            
+            <h2>My Quizzes</h2>
 
             <div style={{
                 display: "flex",

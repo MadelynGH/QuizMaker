@@ -68,11 +68,13 @@ function Question({ quizInfo, updateQuizInfo, qID, edit, takingState, updateTaki
                                         let tempQuizInfo = quizInfo.slice();
                                         if (tempQuizInfo[qID].answers.includes(n)) {
                                             if (e.target.checked == false) {
-                                                tempQuizInfo[qID].answers.splice(quizInfo[qID].answers.findIndex(thing => thing == n), 1);
+                                                // tempQuizInfo[qID].answers.splice(quizInfo[qID].answers.findIndex(thing => thing == n), 1);
+                                                tempQuizInfo[qID].answers = [];
                                             }
                                         } else {
                                             if (e.target.checked == true) {
-                                                tempQuizInfo[qID].answers.push(n);
+                                                // tempQuizInfo[qID].answers.push(n);
+                                                tempQuizInfo[qID].answers = [n];
                                             }
                                         }
                                         updateQuizInfo(tempQuizInfo);
@@ -124,7 +126,7 @@ export default function Quiz({ quizName, updateQuizName, quizInfo, updateQuizInf
                     fontSize: "1.3em",
                     width: edit ? "default" : "fit-content"
                 }} value={quizName} onChange={e => updateQuizName(e.target.value)} className={montserrat.className} /></> : 
-                <h2>{quizName}</h2>}
+                null}
             </div>
             
             {quizInfo.map((i, n) => <Question edit={edit} key={n} qID={n} quizInfo={quizInfo} updateQuizInfo={updateQuizInfo} takingState={takingState} updateTakingState={updateTakingState} />)}
