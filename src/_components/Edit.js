@@ -49,14 +49,18 @@ export default function New() {
                     }
 
                     if (fine == true) {
-                        const quizData = {};
-                        quizData[quizName] = quizInfo;
-
-                        const tempQuizzes = JSON.parse(localStorage.getItem("quizzes")).slice();
-                        tempQuizzes[quizID] = quizData;
-
-                        localStorage.setItem("quizzes", JSON.stringify(tempQuizzes));
-                        router.push("/");
+                        if (quizInfo.length > 0) {
+                            const quizData = {};
+                            quizData[quizName] = quizInfo;
+    
+                            const tempQuizzes = JSON.parse(localStorage.getItem("quizzes")).slice();
+                            tempQuizzes[quizID] = quizData;
+    
+                            localStorage.setItem("quizzes", JSON.stringify(tempQuizzes));
+                            router.push("/");
+                        } else {
+                            alert("Please add at least one question to your quiz.")
+                        }
                     } else {
                         alert("Please select one correct answer for each question.")
                     }
