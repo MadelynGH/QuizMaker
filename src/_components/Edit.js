@@ -8,6 +8,10 @@ const montserrat = Montserrat({
     weight: ["400", "500", "600", "700", "800"]
 });
 
+export function generateStaticParams() {
+    return [{quizID: useParams().quizID}];
+}
+
 export default function New() {
     const params = useParams();
     const quizID = params.quizID;
