@@ -1,7 +1,7 @@
 import Edit from "../../../_components/Edit.js";
 
 export function generateStaticParams() {
-    return [];
+    return [{quizID: 0}];
 }
 
 export default function Page() {
