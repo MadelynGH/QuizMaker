@@ -73,7 +73,7 @@ export default function Home() {
     return (
         quizzes != null && quizScores != null ? <>
             <button onClick={() => {
-                if (quizzes.length < 3) {
+                if (quizzes.length < 100) {
                     let tempQuizzes = quizzes.slice();
                     tempQuizzes.push({"Untitled Quiz": []});
                     localStorage.setItem("quizzes", JSON.stringify(tempQuizzes));
