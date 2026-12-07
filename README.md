@@ -24,3 +24,6 @@ On the Home Screen, click the wastebasket emoji for the quiz you want to delete.
 - There is a limit of 100 quizzes (but I doubt you'll need that many anyway, lol).
 - Each question must have exactly one correct answer (which you can select via a radio button on the quiz editing page). When taking the quiz, you can also only select one answer.
 - Correctness of a question is based on the INDEX of the answer you selected matching the INDEX of the correct answer. Ie. even if you have two multiple choice options that say the same thing, only the exact option you selected as the correct answer will be counted as correct.
+
+# A Screenshot of the Tool
+<img width="1470" height="835" alt="Screenshot 2026-12-06 at 8 08 36 PM" src="https://github.com/user-attachments/assets/d9058830-bdbd-4bb1-bf5a-6967ac659ebe" />
