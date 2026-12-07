@@ -82,11 +82,10 @@ export default function Home() {
                     tempQuizScores.push([]);
                     localStorage.setItem("quizScores", JSON.stringify(tempQuizScores));
                     updateQuizScores(tempQuizScores);
+                    router.push(`/edit/${tempQuizzes.length - 1}`);
                 } else {
                     alert("Sorry, you've reached your quiz creation limit.")
                 }
-
-                router.push(`/edit/${tempQuizzes.length - 1}`);
             }} className={montserrat.className} style={{
                 backgroundColor: "var(--dusty-purple)",
                 color: "white"
