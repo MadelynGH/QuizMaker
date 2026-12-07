@@ -73,14 +73,18 @@ export default function Home() {
     return (
         quizzes != null && quizScores != null ? <>
             <button onClick={() => {
-                let tempQuizzes = quizzes.slice();
-                tempQuizzes.push({"Untitled Quiz": []});
-                localStorage.setItem("quizzes", JSON.stringify(tempQuizzes));
-
-                let tempQuizScores = quizScores.slice();
-                tempQuizScores.push([]);
-                localStorage.setItem("quizScores", JSON.stringify(tempQuizScores));
-                updateQuizScores(tempQuizScores);
+                if (quizzes.length < 3) {
+                    let tempQuizzes = quizzes.slice();
+                    tempQuizzes.push({"Untitled Quiz": []});
+                    localStorage.setItem("quizzes", JSON.stringify(tempQuizzes));
+    
+                    let tempQuizScores = quizScores.slice();
+                    tempQuizScores.push([]);
+                    localStorage.setItem("quizScores", JSON.stringify(tempQuizScores));
+                    updateQuizScores(tempQuizScores);
+                } else {
+                    alert("Sorry, you've reached your quiz creation limit.")
+                }
 
                 router.push(`/edit/${tempQuizzes.length - 1}`);
             }} className={montserrat.className} style={{
